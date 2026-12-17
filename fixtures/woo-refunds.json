@@ -1,0 +1,59 @@
+[
+  {
+    "order_id": 5100,
+    "response": {
+      "id": 8103,
+      "date_created_gmt": "2026-01-11T18:02:00",
+      "amount": "21.60",
+      "reason": "Partial merchandise credit",
+      "line_items": [
+        {
+          "id": 1101,
+          "product_id": 101,
+          "sku": "BX-101",
+          "quantity": -1,
+          "total": "-20.00",
+          "total_tax": "-1.60"
+        }
+      ]
+    }
+  },
+  {
+    "order_id": 5101,
+    "response": {
+      "id": 8101,
+      "date_created_gmt": "2026-02-01T04:59:59",
+      "amount": "32.40",
+      "reason": "One part returned",
+      "line_items": [
+        {
+          "id": 1102,
+          "product_id": 102,
+          "sku": "BX-102",
+          "quantity": -1,
+          "total": "-30.00",
+          "total_tax": "-2.40"
+        }
+      ]
+    }
+  },
+  {
+    "order_id": 5102,
+    "response": {
+      "id": 8102,
+      "date_created_gmt": "2026-01-26T13:33:00",
+      "amount": "16.20",
+      "reason": "Partial merchandise credit",
+      "line_items": [
+        {
+          "id": 1103,
+          "product_id": 103,
+          "sku": "BX-103",
+          "quantity": -1,
+          "total": "-15.00",
+          "total_tax": "-1.20"
+        }
+      ]
+    }
+  }
+]

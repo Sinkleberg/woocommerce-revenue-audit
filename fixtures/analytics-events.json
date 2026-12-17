@@ -1,0 +1,202 @@
+[
+  {
+    "event_id": "EV-101",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-06T16:20:05Z",
+    "transaction_id": "5101",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "120.00",
+    "items": [
+      {
+        "item_id": "BX-102",
+        "line_value": "120.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-102",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-06T16:20:29Z",
+    "transaction_id": "5101",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "120.00",
+    "items": [
+      {
+        "item_id": "BX-102",
+        "line_value": "120.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-103",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-08T17:18:01Z",
+    "transaction_id": "5102",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "80.00",
+    "items": [
+      {
+        "item_id": "BX-103",
+        "line_value": "80.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-104",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-18T20:00:02Z",
+    "transaction_id": "5104",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "90.00",
+    "items": []
+  },
+  {
+    "event_id": "EV-105",
+    "event_name": "purchase",
+    "event_timestamp": "2026-02-01T04:59:59Z",
+    "transaction_id": "5105",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "60.00",
+    "items": [
+      {
+        "item_id": "BX-106",
+        "line_value": "60.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-106",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-01T04:59:59Z",
+    "transaction_id": "5106",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "50.00",
+    "items": [
+      {
+        "item_id": "BX-107",
+        "line_value": "50.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-107",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-21T18:40:08Z",
+    "transaction_id": "5107",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "150.00",
+    "items": [
+      {
+        "item_id": "BX-108",
+        "line_value": "150.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-108",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-21T18:41:08Z",
+    "transaction_id": "5107",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "145.00",
+    "items": [
+      {
+        "item_id": "BX-108",
+        "line_value": "145.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-109",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-22T18:00:06Z",
+    "transaction_id": "5108",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "40.00",
+    "items": [
+      {
+        "item_id": "BX-109",
+        "line_value": "40.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-110",
+    "event_name": "purchase",
+    "event_timestamp": "2026-01-23T19:00:00Z",
+    "transaction_id": "5999",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "45.00",
+    "items": [
+      {
+        "item_id": "BX-110",
+        "line_value": "45.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-111",
+    "event_name": "refund",
+    "event_timestamp": "2026-02-01T05:00:00Z",
+    "transaction_id": "5101",
+    "refund_id": "8101",
+    "currency": "USD",
+    "value": "30.00",
+    "items": [
+      {
+        "item_id": "BX-102",
+        "line_value": "30.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-112",
+    "event_name": "refund",
+    "event_timestamp": "2026-01-26T13:33:02Z",
+    "transaction_id": "5102",
+    "refund_id": "8102",
+    "currency": "USD",
+    "value": "15.00",
+    "items": [
+      {
+        "item_id": "BX-103",
+        "line_value": "15.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-113",
+    "event_name": "refund",
+    "event_timestamp": "2026-01-11T18:02:02Z",
+    "transaction_id": "5100",
+    "refund_id": "8103",
+    "currency": "USD",
+    "value": "20.00",
+    "items": [
+      {
+        "item_id": "BX-101",
+        "line_value": "20.00"
+      }
+    ]
+  },
+  {
+    "event_id": "EV-114",
+    "event_name": "refund",
+    "event_timestamp": "2026-01-27T13:11:00Z",
+    "transaction_id": "5102",
+    "refund_id": null,
+    "currency": "USD",
+    "value": "7.00",
+    "items": []
+  }
+]

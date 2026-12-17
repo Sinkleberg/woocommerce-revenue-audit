@@ -1,0 +1,663 @@
+{
+  "period": {
+    "start_local": "2026-01-01",
+    "end_local_exclusive": "2026-02-01",
+    "fixed_utc_offset": "-05:00",
+    "start_utc": "2026-01-01T05:00:00Z",
+    "end_utc_exclusive": "2026-02-01T05:00:00Z",
+    "currency": "USD"
+  },
+  "totals": {
+    "store_gross_net_cents": 73872,
+    "store_merchandise_net_cents": 63000,
+    "analytics_raw_net_cents": 80800,
+    "raw_gap_cents": -6928,
+    "merchandise_gap_cents": -17800,
+    "shipping_and_tax_basis_cents": 10872,
+    "unallocated_cents": 0,
+    "store_paid_orders": 6,
+    "store_refunds": 3,
+    "analytics_events": 12,
+    "review_rows": 6
+  },
+  "bridge": [
+    {
+      "reason": "duplicate_purchase",
+      "label": "Repeated purchase",
+      "rows": 1,
+      "adjustment_cents": -12000
+    },
+    {
+      "reason": "period_boundary",
+      "label": "Period boundary",
+      "rows": 3,
+      "adjustment_cents": -4000
+    },
+    {
+      "reason": "missing_purchase",
+      "label": "Store purchase without event",
+      "rows": 1,
+      "adjustment_cents": 20000
+    },
+    {
+      "reason": "missing_items",
+      "label": "Missing item detail",
+      "rows": 1,
+      "adjustment_cents": 500
+    },
+    {
+      "reason": "conflicting_events",
+      "label": "Conflicting event values",
+      "rows": 1,
+      "adjustment_cents": -14500
+    },
+    {
+      "reason": "unpaid_purchase",
+      "label": "Payment not recorded",
+      "rows": 1,
+      "adjustment_cents": -4000
+    },
+    {
+      "reason": "missing_store",
+      "label": "Event without store record",
+      "rows": 1,
+      "adjustment_cents": -4500
+    },
+    {
+      "reason": "unlinked_event",
+      "label": "Event without a traceable ID",
+      "rows": 1,
+      "adjustment_cents": 700
+    }
+  ],
+  "details": [
+    {
+      "reference": "Order 5100 / Refund 8103",
+      "order_id": "5100",
+      "refund_id": "8103",
+      "reason": "matched",
+      "label": "Matched",
+      "evidence_note": "In-period signed merchandise and supplied SKU amounts match",
+      "state": "matched",
+      "store_merchandise_cents": -2000,
+      "analytics_cents": -2000,
+      "adjustment_cents": 0,
+      "store_source": {
+        "file": "woo-refunds.json",
+        "order_id": "5100",
+        "refund_id": "8103",
+        "timestamp_utc": "2026-01-11T18:02:00Z",
+        "in_window": true,
+        "gross_cents": -2160,
+        "merchandise_cents": -2000,
+        "items_cents": {
+          "BX-101": 2000
+        }
+      },
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-113",
+          "timestamp_utc": "2026-01-11T18:02:02Z",
+          "in_window": true,
+          "amount_cents": -2000,
+          "items_cents": {
+            "BX-101": 2000
+          }
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5101",
+      "order_id": "5101",
+      "refund_id": null,
+      "reason": "duplicate_purchase",
+      "label": "Repeated purchase",
+      "evidence_note": "Identical in-period purchase evidence",
+      "state": "explained",
+      "store_merchandise_cents": 0,
+      "analytics_cents": 12000,
+      "adjustment_cents": -12000,
+      "store_source": null,
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-102",
+          "timestamp_utc": "2026-01-06T16:20:29Z",
+          "in_window": true,
+          "amount_cents": 12000,
+          "items_cents": {
+            "BX-102": 12000
+          }
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5101",
+      "order_id": "5101",
+      "refund_id": null,
+      "reason": "matched",
+      "label": "Matched",
+      "evidence_note": "In-period signed merchandise and supplied SKU amounts match",
+      "state": "matched",
+      "store_merchandise_cents": 12000,
+      "analytics_cents": 12000,
+      "adjustment_cents": 0,
+      "store_source": {
+        "file": "woo-orders.json",
+        "order_id": "5101",
+        "refund_id": null,
+        "timestamp_utc": "2026-01-06T16:20:00Z",
+        "in_window": true,
+        "gross_cents": 13932,
+        "merchandise_cents": 12000,
+        "items_cents": {
+          "BX-102": 12000
+        }
+      },
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-101",
+          "timestamp_utc": "2026-01-06T16:20:05Z",
+          "in_window": true,
+          "amount_cents": 12000,
+          "items_cents": {
+            "BX-102": 12000
+          }
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5101 / Refund 8101",
+      "order_id": "5101",
+      "refund_id": "8101",
+      "reason": "period_boundary",
+      "label": "Period boundary",
+      "evidence_note": "Same ID and value across the local reporting cutoff",
+      "state": "explained",
+      "store_merchandise_cents": -3000,
+      "analytics_cents": 0,
+      "adjustment_cents": -3000,
+      "store_source": {
+        "file": "woo-refunds.json",
+        "order_id": "5101",
+        "refund_id": "8101",
+        "timestamp_utc": "2026-02-01T04:59:59Z",
+        "in_window": true,
+        "gross_cents": -3240,
+        "merchandise_cents": -3000,
+        "items_cents": {
+          "BX-102": 3000
+        }
+      },
+      "included_events": [],
+      "outside_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-111",
+          "timestamp_utc": "2026-02-01T05:00:00Z",
+          "in_window": false,
+          "amount_cents": -3000,
+          "items_cents": {
+            "BX-102": 3000
+          }
+        }
+      ]
+    },
+    {
+      "reference": "Order 5102",
+      "order_id": "5102",
+      "refund_id": null,
+      "reason": "matched",
+      "label": "Matched",
+      "evidence_note": "In-period signed merchandise and supplied SKU amounts match",
+      "state": "matched",
+      "store_merchandise_cents": 8000,
+      "analytics_cents": 8000,
+      "adjustment_cents": 0,
+      "store_source": {
+        "file": "woo-orders.json",
+        "order_id": "5102",
+        "refund_id": null,
+        "timestamp_utc": "2026-01-08T17:18:00Z",
+        "in_window": true,
+        "gross_cents": 9396,
+        "merchandise_cents": 8000,
+        "items_cents": {
+          "BX-103": 8000
+        }
+      },
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-103",
+          "timestamp_utc": "2026-01-08T17:18:01Z",
+          "in_window": true,
+          "amount_cents": 8000,
+          "items_cents": {
+            "BX-103": 8000
+          }
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5102 / EV-114",
+      "order_id": "5102",
+      "refund_id": null,
+      "reason": "unlinked_event",
+      "label": "Event without a traceable ID",
+      "evidence_note": "Order ID or refund ID missing",
+      "state": "review",
+      "store_merchandise_cents": 0,
+      "analytics_cents": -700,
+      "adjustment_cents": 700,
+      "store_source": null,
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-114",
+          "timestamp_utc": "2026-01-27T13:11:00Z",
+          "in_window": true,
+          "amount_cents": -700,
+          "items_cents": {}
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5102 / Refund 8102",
+      "order_id": "5102",
+      "refund_id": "8102",
+      "reason": "matched",
+      "label": "Matched",
+      "evidence_note": "In-period signed merchandise and supplied SKU amounts match",
+      "state": "matched",
+      "store_merchandise_cents": -1500,
+      "analytics_cents": -1500,
+      "adjustment_cents": 0,
+      "store_source": {
+        "file": "woo-refunds.json",
+        "order_id": "5102",
+        "refund_id": "8102",
+        "timestamp_utc": "2026-01-26T13:33:00Z",
+        "in_window": true,
+        "gross_cents": -1620,
+        "merchandise_cents": -1500,
+        "items_cents": {
+          "BX-103": 1500
+        }
+      },
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-112",
+          "timestamp_utc": "2026-01-26T13:33:02Z",
+          "in_window": true,
+          "amount_cents": -1500,
+          "items_cents": {
+            "BX-103": 1500
+          }
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5103",
+      "order_id": "5103",
+      "refund_id": null,
+      "reason": "missing_purchase",
+      "label": "Store purchase without event",
+      "evidence_note": "No matching analytics event in this export",
+      "state": "review",
+      "store_merchandise_cents": 20000,
+      "analytics_cents": 0,
+      "adjustment_cents": 20000,
+      "store_source": {
+        "file": "woo-orders.json",
+        "order_id": "5103",
+        "refund_id": null,
+        "timestamp_utc": "2026-01-14T19:35:00Z",
+        "in_window": true,
+        "gross_cents": 23220,
+        "merchandise_cents": 20000,
+        "items_cents": {
+          "BX-104": 20000
+        }
+      },
+      "included_events": [],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5104",
+      "order_id": "5104",
+      "refund_id": null,
+      "reason": "missing_items",
+      "label": "Missing item detail",
+      "evidence_note": "Cannot attribute the difference to products",
+      "state": "review",
+      "store_merchandise_cents": 9500,
+      "analytics_cents": 9000,
+      "adjustment_cents": 500,
+      "store_source": {
+        "file": "woo-orders.json",
+        "order_id": "5104",
+        "refund_id": null,
+        "timestamp_utc": "2026-01-18T20:00:00Z",
+        "in_window": true,
+        "gross_cents": 11124,
+        "merchandise_cents": 9500,
+        "items_cents": {
+          "BX-105": 9500
+        }
+      },
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-104",
+          "timestamp_utc": "2026-01-18T20:00:02Z",
+          "in_window": true,
+          "amount_cents": 9000,
+          "items_cents": {}
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5105",
+      "order_id": "5105",
+      "refund_id": null,
+      "reason": "period_boundary",
+      "label": "Period boundary",
+      "evidence_note": "Same ID and value across the local reporting cutoff",
+      "state": "explained",
+      "store_merchandise_cents": 0,
+      "analytics_cents": 6000,
+      "adjustment_cents": -6000,
+      "store_source": {
+        "file": "woo-orders.json",
+        "order_id": "5105",
+        "refund_id": null,
+        "timestamp_utc": "2026-02-01T05:00:00Z",
+        "in_window": false,
+        "gross_cents": 7128,
+        "merchandise_cents": 6000,
+        "items_cents": {
+          "BX-106": 6000
+        }
+      },
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-105",
+          "timestamp_utc": "2026-02-01T04:59:59Z",
+          "in_window": true,
+          "amount_cents": 6000,
+          "items_cents": {
+            "BX-106": 6000
+          }
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5106",
+      "order_id": "5106",
+      "refund_id": null,
+      "reason": "period_boundary",
+      "label": "Period boundary",
+      "evidence_note": "Same ID and value across the local reporting cutoff",
+      "state": "explained",
+      "store_merchandise_cents": 5000,
+      "analytics_cents": 0,
+      "adjustment_cents": 5000,
+      "store_source": {
+        "file": "woo-orders.json",
+        "order_id": "5106",
+        "refund_id": null,
+        "timestamp_utc": "2026-01-01T05:00:00Z",
+        "in_window": true,
+        "gross_cents": 5940,
+        "merchandise_cents": 5000,
+        "items_cents": {
+          "BX-107": 5000
+        }
+      },
+      "included_events": [],
+      "outside_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-106",
+          "timestamp_utc": "2026-01-01T04:59:59Z",
+          "in_window": false,
+          "amount_cents": 5000,
+          "items_cents": {
+            "BX-107": 5000
+          }
+        }
+      ]
+    },
+    {
+      "reference": "Order 5107",
+      "order_id": "5107",
+      "refund_id": null,
+      "reason": "conflicting_events",
+      "label": "Conflicting event values",
+      "evidence_note": "No canonical event selected",
+      "state": "review",
+      "store_merchandise_cents": 15000,
+      "analytics_cents": 29500,
+      "adjustment_cents": -14500,
+      "store_source": {
+        "file": "woo-orders.json",
+        "order_id": "5107",
+        "refund_id": null,
+        "timestamp_utc": "2026-01-21T18:40:00Z",
+        "in_window": true,
+        "gross_cents": 17280,
+        "merchandise_cents": 15000,
+        "items_cents": {
+          "BX-108": 15000
+        }
+      },
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-107",
+          "timestamp_utc": "2026-01-21T18:40:08Z",
+          "in_window": true,
+          "amount_cents": 15000,
+          "items_cents": {
+            "BX-108": 15000
+          }
+        },
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-108",
+          "timestamp_utc": "2026-01-21T18:41:08Z",
+          "in_window": true,
+          "amount_cents": 14500,
+          "items_cents": {
+            "BX-108": 14500
+          }
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5108",
+      "order_id": "5108",
+      "refund_id": null,
+      "reason": "unpaid_purchase",
+      "label": "Payment not recorded",
+      "evidence_note": "Purchase event exists, but no store payment timestamp",
+      "state": "review",
+      "store_merchandise_cents": 0,
+      "analytics_cents": 4000,
+      "adjustment_cents": -4000,
+      "store_source": null,
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-109",
+          "timestamp_utc": "2026-01-22T18:00:06Z",
+          "in_window": true,
+          "amount_cents": 4000,
+          "items_cents": {
+            "BX-109": 4000
+          }
+        }
+      ],
+      "outside_events": []
+    },
+    {
+      "reference": "Order 5999",
+      "order_id": "5999",
+      "refund_id": null,
+      "reason": "missing_store",
+      "label": "Event without store record",
+      "evidence_note": "Order or refund ID absent from supplied store records",
+      "state": "review",
+      "store_merchandise_cents": 0,
+      "analytics_cents": 4500,
+      "adjustment_cents": -4500,
+      "store_source": null,
+      "included_events": [
+        {
+          "file": "analytics-events.json",
+          "event_id": "EV-110",
+          "timestamp_utc": "2026-01-23T19:00:00Z",
+          "in_window": true,
+          "amount_cents": 4500,
+          "items_cents": {
+            "BX-110": 4500
+          }
+        }
+      ],
+      "outside_events": []
+    }
+  ],
+  "basis_sources": [
+    {
+      "file": "woo-orders.json",
+      "order_id": "5101",
+      "refund_id": null,
+      "timestamp_utc": "2026-01-06T16:20:00Z",
+      "in_window": true,
+      "gross_cents": 13932,
+      "merchandise_cents": 12000,
+      "items_cents": {
+        "BX-102": 12000
+      },
+      "adjustment_cents": 1932
+    },
+    {
+      "file": "woo-orders.json",
+      "order_id": "5102",
+      "refund_id": null,
+      "timestamp_utc": "2026-01-08T17:18:00Z",
+      "in_window": true,
+      "gross_cents": 9396,
+      "merchandise_cents": 8000,
+      "items_cents": {
+        "BX-103": 8000
+      },
+      "adjustment_cents": 1396
+    },
+    {
+      "file": "woo-orders.json",
+      "order_id": "5103",
+      "refund_id": null,
+      "timestamp_utc": "2026-01-14T19:35:00Z",
+      "in_window": true,
+      "gross_cents": 23220,
+      "merchandise_cents": 20000,
+      "items_cents": {
+        "BX-104": 20000
+      },
+      "adjustment_cents": 3220
+    },
+    {
+      "file": "woo-orders.json",
+      "order_id": "5104",
+      "refund_id": null,
+      "timestamp_utc": "2026-01-18T20:00:00Z",
+      "in_window": true,
+      "gross_cents": 11124,
+      "merchandise_cents": 9500,
+      "items_cents": {
+        "BX-105": 9500
+      },
+      "adjustment_cents": 1624
+    },
+    {
+      "file": "woo-orders.json",
+      "order_id": "5106",
+      "refund_id": null,
+      "timestamp_utc": "2026-01-01T05:00:00Z",
+      "in_window": true,
+      "gross_cents": 5940,
+      "merchandise_cents": 5000,
+      "items_cents": {
+        "BX-107": 5000
+      },
+      "adjustment_cents": 940
+    },
+    {
+      "file": "woo-orders.json",
+      "order_id": "5107",
+      "refund_id": null,
+      "timestamp_utc": "2026-01-21T18:40:00Z",
+      "in_window": true,
+      "gross_cents": 17280,
+      "merchandise_cents": 15000,
+      "items_cents": {
+        "BX-108": 15000
+      },
+      "adjustment_cents": 2280
+    },
+    {
+      "file": "woo-refunds.json",
+      "order_id": "5100",
+      "refund_id": "8103",
+      "timestamp_utc": "2026-01-11T18:02:00Z",
+      "in_window": true,
+      "gross_cents": -2160,
+      "merchandise_cents": -2000,
+      "items_cents": {
+        "BX-101": 2000
+      },
+      "adjustment_cents": -160
+    },
+    {
+      "file": "woo-refunds.json",
+      "order_id": "5101",
+      "refund_id": "8101",
+      "timestamp_utc": "2026-02-01T04:59:59Z",
+      "in_window": true,
+      "gross_cents": -3240,
+      "merchandise_cents": -3000,
+      "items_cents": {
+        "BX-102": 3000
+      },
+      "adjustment_cents": -240
+    },
+    {
+      "file": "woo-refunds.json",
+      "order_id": "5102",
+      "refund_id": "8102",
+      "timestamp_utc": "2026-01-26T13:33:00Z",
+      "in_window": true,
+      "gross_cents": -1620,
+      "merchandise_cents": -1500,
+      "items_cents": {
+        "BX-103": 1500
+      },
+      "adjustment_cents": -120
+    }
+  ]
+}

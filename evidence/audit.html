@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>WooCommerce revenue audit</title>
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #f1f5f4;
+  --ink: #182d37;
+  --teal: #137469;
+  --muted: #47606c;
+  --line: #dce6e5;
+  --amber: #7c4029;
+  --scale: 'Segoe UI', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.55 var(--scale); background:var(--canvas); color:var(--ink); }
+main { max-width:1120px; padding:24px; margin:auto; }
+.hero { padding:28px 34px 30px; border-radius:20px; background:#142e3c; color:white; }
+.hero p { margin:5px 0; color:#c9e5de; }
+.hero .context { font-size:14px; font-weight:650; letter-spacing:.04em; }
+h1 { font-size:clamp(28px, 5vw, 42px); line-height:1.12; margin:8px 0 14px; }
+h2 { font-size:23px; letter-spacing:-.02em; margin:0 0 6px; }
+h3 { margin:0; font-size:18px; }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin:17px 0; }
+.metric,.panel { border:1px solid var(--line); background:white; border-radius:14px; }
+.metric { padding:17px 19px; }
+.metric p { margin:0; color:var(--muted); font-size:14px; font-weight:650; }
+.metric strong { display:block; font-size:31px; letter-spacing:-.025em; font-variant-numeric:tabular-nums; }
+.metric small { color:var(--muted); font-size:13px; }
+.panel { padding:20px; margin-bottom:16px; }
+.sub { color:var(--muted); margin:0 0 14px; font-size:14px; }
+.bridge { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:22px; }
+table { border-collapse:collapse; width:100%; text-align:left; }
+th,td { padding:8px 9px; border-bottom:1px solid var(--line); }
+thead th { font-size:13px; color:var(--muted); border-bottom:2px solid var(--line); }
+tbody th { font-weight:600; }
+thead th:last-child,.money,.count { text-align:right; }
+.money { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.count { color:var(--muted); }
+tfoot th,tfoot td { background:#e4f3ee; color:#164a43; border:0; font-weight:700; }
+.callout { padding:17px; background:#eaf4f1; border-left:3px solid var(--teal); border-radius:8px; }
+.callout + .callout { margin-top:12px; background:#fbf2e9; border-left-color:#aa6847; }
+.callout p { margin:5px 0 0; font-size:14px; }
+details { border-bottom:1px solid var(--line); }
+summary { cursor:pointer; padding:9px 6px; }
+details > summary { list-style-position:inside; }
+.detail-list summary { display:grid; grid-template-columns:1fr 1.45fr 112px 90px; gap:10px; align-items:center; }
+.detail-list summary span:first-child::before { content:'›'; font-weight:800; color:var(--teal); margin-right:7px; }
+.detail-list details[open] summary span:first-child::before { content:'⌄'; }
+.detail { padding:0 12px 11px; border-left:2px solid var(--line); margin-left:16px; overflow-wrap:anywhere; }
+.detail p { margin:6px 0 0; font-size:14px; }
+.status { font-size:13px; padding:2px 6px; border-radius:4px; color:#245953; background:#e7f3ef; justify-self:start; }
+.status.review { color:var(--amber); background:#f8ebe2; }
+.status.matched { background:#edf1f2; color:var(--muted); }
+.filename { color:var(--teal); font-weight:650; }
+.muted,footer { color:var(--muted); }
+.scroll { overflow-x:auto; }
+footer { font-size:13px; margin:13px 0 22px; }
+@media (max-width:680px) {
+  main { padding:12px; } .metrics,.bridge { grid-template-columns:1fr; }
+  .hero { padding:20px; } .metric { padding:11px 16px; }
+  .detail-list summary { grid-template-columns:1fr 1fr; } .detail-list summary .money { text-align:right; }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<p class="context">Fictional store audit</p>
+<h1>WooCommerce revenue reconciliation</h1>
+<p>2026-01-01 to 2026-02-01 (end exclusive), UTC-05:00 · USD</p>
+</header>
+<div class="metrics"><section class="metric"><p>Store gross, net of refunds</p><strong>$738.72</strong><small>Includes shipping and tax</small></section><section class="metric"><p>Analytics event net</p><strong>$808.00</strong><small>Purchase values less refund values</small></section><section class="metric"><p>Raw gap (store less analytics)</p><strong>-$69.28</strong><small>Before aligning both measurements</small></section></div>
+<section class="panel">
+<h2>Revenue bridge</h2>
+<p class="sub">Start at analytics net. Add signed adjustments to reach store gross net.</p>
+<div class="bridge">
+<div class="scroll">
+<table aria-label="Signed revenue bridge">
+<thead><tr><th scope="col">Adjustment</th><th scope="col" class="count">Rows</th><th scope="col">Amount</th></tr></thead>
+<tbody><tr><th scope="row">Repeated purchase</th><td class="count">1</td><td class="money">-$120.00</td></tr><tr><th scope="row">Period boundary</th><td class="count">3</td><td class="money">-$40.00</td></tr><tr><th scope="row">Store purchase without event</th><td class="count">1</td><td class="money">+$200.00</td></tr><tr><th scope="row">Missing item detail</th><td class="count">1</td><td class="money">+$5.00</td></tr><tr><th scope="row">Conflicting event values</th><td class="count">1</td><td class="money">-$145.00</td></tr><tr><th scope="row">Payment not recorded</th><td class="count">1</td><td class="money">-$40.00</td></tr><tr><th scope="row">Event without store record</th><td class="count">1</td><td class="money">-$45.00</td></tr><tr><th scope="row">Event without a traceable ID</th><td class="count">1</td><td class="money">+$7.00</td></tr>
+<tr><th scope="row">Merchandise gap</th><td></td><td class="money">-$178.00</td></tr>
+<tr><th scope="row">Shipping and tax, net of refunds</th><td></td><td class="money">+$108.72</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Raw gap accounted for</th><td></td><td class="money">-$69.28</td></tr></tfoot>
+</table></div>
+<div>
+<div class="callout"><h3>$0.00 unallocated</h3>
+<p>Store merchandise net is <strong>$630.00</strong> before shipping and tax.</p></div>
+<div class="callout"><h3>6 rows need review</h3>
+<p>The bridge accounts for the amounts. Missing source records, missing items and conflicting event values remain open.</p></div>
+<p class="sub" style="margin-top:12px">6 paid orders · 3 store refunds · 12 analytics events</p>
+</div>
+</div>
+</section>
+<section class="panel detail-list">
+<h2>Order and event evidence</h2>
+<p class="sub">Expand a row for source IDs, timestamps and amounts. Window in UTC is 2026-01-01T05:00:00Z ≤ timestamp &lt; 2026-02-01T05:00:00Z.</p>
+<details><summary><span>Order 5100 / Refund 8103</span><span>Matched</span><span class="status matched">Matched</span><span class="money">$0.00</span></summary><div class="detail"><p>In-period signed merchandise and supplied SKU amounts match.</p><p>Store merchandise <b>-$20.00</b> · Analytics <b>-$20.00</b></p><p><span class="filename">woo-refunds.json</span> · Order 5100 / Refund 8103 · 2026-01-11T18:02:00Z (in period) · Gross -$21.60 · Merchandise -$20.00</p><p class="muted">BX-101 $20.00</p><p><span class="filename">analytics-events.json</span> · EV-113 · 2026-01-11T18:02:02Z (in period) · -$20.00</p><p class="muted">BX-101 $20.00</p></div></details><details><summary><span>Order 5101</span><span>Repeated purchase</span><span class="status explained">Explained</span><span class="money">-$120.00</span></summary><div class="detail"><p>Identical in-period purchase evidence.</p><p>Store merchandise <b>$0.00</b> · Analytics <b>$120.00</b></p><p><span class="filename">analytics-events.json</span> · EV-102 · 2026-01-06T16:20:29Z (in period) · $120.00</p><p class="muted">BX-102 $120.00</p></div></details><details><summary><span>Order 5101</span><span>Matched</span><span class="status matched">Matched</span><span class="money">$0.00</span></summary><div class="detail"><p>In-period signed merchandise and supplied SKU amounts match.</p><p>Store merchandise <b>$120.00</b> · Analytics <b>$120.00</b></p><p><span class="filename">woo-orders.json</span> · Order 5101 · 2026-01-06T16:20:00Z (in period) · Gross $139.32 · Merchandise $120.00</p><p class="muted">BX-102 $120.00</p><p><span class="filename">analytics-events.json</span> · EV-101 · 2026-01-06T16:20:05Z (in period) · $120.00</p><p class="muted">BX-102 $120.00</p></div></details><details><summary><span>Order 5101 / Refund 8101</span><span>Period boundary</span><span class="status explained">Explained</span><span class="money">-$30.00</span></summary><div class="detail"><p>Same ID and value across the local reporting cutoff.</p><p>Store merchandise <b>-$30.00</b> · Analytics <b>$0.00</b></p><p><span class="filename">woo-refunds.json</span> · Order 5101 / Refund 8101 · 2026-02-01T04:59:59Z (in period) · Gross -$32.40 · Merchandise -$30.00</p><p class="muted">BX-102 $30.00</p><p><span class="filename">analytics-events.json</span> · EV-111 · 2026-02-01T05:00:00Z (outside period) · -$30.00</p><p class="muted">BX-102 $30.00</p></div></details><details><summary><span>Order 5102</span><span>Matched</span><span class="status matched">Matched</span><span class="money">$0.00</span></summary><div class="detail"><p>In-period signed merchandise and supplied SKU amounts match.</p><p>Store merchandise <b>$80.00</b> · Analytics <b>$80.00</b></p><p><span class="filename">woo-orders.json</span> · Order 5102 · 2026-01-08T17:18:00Z (in period) · Gross $93.96 · Merchandise $80.00</p><p class="muted">BX-103 $80.00</p><p><span class="filename">analytics-events.json</span> · EV-103 · 2026-01-08T17:18:01Z (in period) · $80.00</p><p class="muted">BX-103 $80.00</p></div></details><details><summary><span>Order 5102 / EV-114</span><span>Event without a traceable ID</span><span class="status review">Needs review</span><span class="money">+$7.00</span></summary><div class="detail"><p>Order ID or refund ID missing.</p><p>Store merchandise <b>$0.00</b> · Analytics <b>-$7.00</b></p><p><span class="filename">analytics-events.json</span> · EV-114 · 2026-01-27T13:11:00Z (in period) · -$7.00</p><p class="muted">Item detail unavailable</p></div></details><details><summary><span>Order 5102 / Refund 8102</span><span>Matched</span><span class="status matched">Matched</span><span class="money">$0.00</span></summary><div class="detail"><p>In-period signed merchandise and supplied SKU amounts match.</p><p>Store merchandise <b>-$15.00</b> · Analytics <b>-$15.00</b></p><p><span class="filename">woo-refunds.json</span> · Order 5102 / Refund 8102 · 2026-01-26T13:33:00Z (in period) · Gross -$16.20 · Merchandise -$15.00</p><p class="muted">BX-103 $15.00</p><p><span class="filename">analytics-events.json</span> · EV-112 · 2026-01-26T13:33:02Z (in period) · -$15.00</p><p class="muted">BX-103 $15.00</p></div></details><details><summary><span>Order 5103</span><span>Store purchase without event</span><span class="status review">Needs review</span><span class="money">+$200.00</span></summary><div class="detail"><p>No matching analytics event in this export.</p><p>Store merchandise <b>$200.00</b> · Analytics <b>$0.00</b></p><p><span class="filename">woo-orders.json</span> · Order 5103 · 2026-01-14T19:35:00Z (in period) · Gross $232.20 · Merchandise $200.00</p><p class="muted">BX-104 $200.00</p></div></details><details><summary><span>Order 5104</span><span>Missing item detail</span><span class="status review">Needs review</span><span class="money">+$5.00</span></summary><div class="detail"><p>Cannot attribute the difference to products.</p><p>Store merchandise <b>$95.00</b> · Analytics <b>$90.00</b></p><p><span class="filename">woo-orders.json</span> · Order 5104 · 2026-01-18T20:00:00Z (in period) · Gross $111.24 · Merchandise $95.00</p><p class="muted">BX-105 $95.00</p><p><span class="filename">analytics-events.json</span> · EV-104 · 2026-01-18T20:00:02Z (in period) · $90.00</p><p class="muted">Item detail unavailable</p></div></details><details><summary><span>Order 5105</span><span>Period boundary</span><span class="status explained">Explained</span><span class="money">-$60.00</span></summary><div class="detail"><p>Same ID and value across the local reporting cutoff.</p><p>Store merchandise <b>$0.00</b> · Analytics <b>$60.00</b></p><p><span class="filename">woo-orders.json</span> · Order 5105 · 2026-02-01T05:00:00Z (outside period) · Gross $71.28 · Merchandise $60.00</p><p class="muted">BX-106 $60.00</p><p><span class="filename">analytics-events.json</span> · EV-105 · 2026-02-01T04:59:59Z (in period) · $60.00</p><p class="muted">BX-106 $60.00</p></div></details><details><summary><span>Order 5106</span><span>Period boundary</span><span class="status explained">Explained</span><span class="money">+$50.00</span></summary><div class="detail"><p>Same ID and value across the local reporting cutoff.</p><p>Store merchandise <b>$50.00</b> · Analytics <b>$0.00</b></p><p><span class="filename">woo-orders.json</span> · Order 5106 · 2026-01-01T05:00:00Z (in period) · Gross $59.40 · Merchandise $50.00</p><p class="muted">BX-107 $50.00</p><p><span class="filename">analytics-events.json</span> · EV-106 · 2026-01-01T04:59:59Z (outside period) · $50.00</p><p class="muted">BX-107 $50.00</p></div></details><details><summary><span>Order 5107</span><span>Conflicting event values</span><span class="status review">Needs review</span><span class="money">-$145.00</span></summary><div class="detail"><p>No canonical event selected.</p><p>Store merchandise <b>$150.00</b> · Analytics <b>$295.00</b></p><p><span class="filename">woo-orders.json</span> · Order 5107 · 2026-01-21T18:40:00Z (in period) · Gross $172.80 · Merchandise $150.00</p><p class="muted">BX-108 $150.00</p><p><span class="filename">analytics-events.json</span> · EV-107 · 2026-01-21T18:40:08Z (in period) · $150.00</p><p class="muted">BX-108 $150.00</p><p><span class="filename">analytics-events.json</span> · EV-108 · 2026-01-21T18:41:08Z (in period) · $145.00</p><p class="muted">BX-108 $145.00</p></div></details><details><summary><span>Order 5108</span><span>Payment not recorded</span><span class="status review">Needs review</span><span class="money">-$40.00</span></summary><div class="detail"><p>Purchase event exists, but no store payment timestamp.</p><p>Store merchandise <b>$0.00</b> · Analytics <b>$40.00</b></p><p><span class="filename">analytics-events.json</span> · EV-109 · 2026-01-22T18:00:06Z (in period) · $40.00</p><p class="muted">BX-109 $40.00</p></div></details><details><summary><span>Order 5999</span><span>Event without store record</span><span class="status review">Needs review</span><span class="money">-$45.00</span></summary><div class="detail"><p>Order or refund ID absent from supplied store records.</p><p>Store merchandise <b>$0.00</b> · Analytics <b>$45.00</b></p><p><span class="filename">analytics-events.json</span> · EV-110 · 2026-01-23T19:00:00Z (in period) · $45.00</p><p class="muted">BX-110 $45.00</p></div></details>
+</section>
+<section class="panel">
+<details>
+<summary>Shipping and tax by paid order or refund ID</summary>
+<div class="scroll"><table aria-label="Shipping and tax by source record">
+<thead><tr><th scope="col">Source</th><th scope="col">UTC timestamp</th><th scope="col">Gross net</th><th scope="col">Merchandise</th><th scope="col">Difference</th></tr></thead>
+<tbody><tr><th scope="row">Order 5101</th><td>2026-01-06T16:20:00Z</td><td class="money">$139.32</td><td class="money">$120.00</td><td class="money">+$19.32</td></tr><tr><th scope="row">Order 5102</th><td>2026-01-08T17:18:00Z</td><td class="money">$93.96</td><td class="money">$80.00</td><td class="money">+$13.96</td></tr><tr><th scope="row">Order 5103</th><td>2026-01-14T19:35:00Z</td><td class="money">$232.20</td><td class="money">$200.00</td><td class="money">+$32.20</td></tr><tr><th scope="row">Order 5104</th><td>2026-01-18T20:00:00Z</td><td class="money">$111.24</td><td class="money">$95.00</td><td class="money">+$16.24</td></tr><tr><th scope="row">Order 5106</th><td>2026-01-01T05:00:00Z</td><td class="money">$59.40</td><td class="money">$50.00</td><td class="money">+$9.40</td></tr><tr><th scope="row">Order 5107</th><td>2026-01-21T18:40:00Z</td><td class="money">$172.80</td><td class="money">$150.00</td><td class="money">+$22.80</td></tr><tr><th scope="row">Order 5100 / Refund 8103</th><td>2026-01-11T18:02:00Z</td><td class="money">-$21.60</td><td class="money">-$20.00</td><td class="money">-$1.60</td></tr><tr><th scope="row">Order 5101 / Refund 8101</th><td>2026-02-01T04:59:59Z</td><td class="money">-$32.40</td><td class="money">-$30.00</td><td class="money">-$2.40</td></tr><tr><th scope="row">Order 5102 / Refund 8102</th><td>2026-01-26T13:33:00Z</td><td class="money">-$16.20</td><td class="money">-$15.00</td><td class="money">-$1.20</td></tr></tbody></table></div>
+</details>
+</section>
+<footer>The inputs are original fictional exports. The analytics format is normalized for this audit. All values are USD. The fixed offset is valid only for periods with one offset. Missing records and conflicting events need source review.</footer>
+</main>
+</body>
+</html>
